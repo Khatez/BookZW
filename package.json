@@ -1,0 +1,13 @@
+{
+  "name": "bookzw",
+  "version": "1.0.0",
+  "description": "BookZW - Salon and Barber Booking Zimbabwe - Full Stack",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookZW - Book Barbers, Braids, Nails & Glam in Zimbabwe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo" onclick="showPage('home')">Book<span>ZW</span></div>
+  <nav>
+    <button id="nav-home" class="active" onclick="showPage('home')">Home</button>
+    <button id="nav-bookings" onclick="showPage('bookings')">My Bookings (<span id="bookingCount">0</span>)</button>
+    <button id="nav-business" onclick="showPage('business')">For Business</button>
+    <button id="nav-admin" onclick="showPage('admin')">Admin</button>
+  </nav>
+</header>
+<main>
+  <div id="page-home">
+    <div class="hero">
+      <div class="hero-badges"><span>✓ Verified businesses</span><span>⚡ Instant confirmation</span><span>📍 Harare • Bulawayo • Mutare</span></div>
+      <h1 style="margin-top:16px">Book your next cut, braids, nails or glam in 2 minutes</h1>
+      <p>No DMs. No waiting. No no-shows. See real prices, real reviews, and book your slot.</p>
+      <input id="searchInput" placeholder="Try Barber in Avondale, Braids in Borrowdale..." onkeyup="renderBusinesses()">
+      <div class="hero-badges"><span>⭐ 4.9 average rating</span><span>2,400+ bookings completed</span><span>Pay on arrival or EcoCash</span></div>
+    </div>
+
+    <div class="filters">
+      <select id="filterCategory" onchange="renderBusinesses()"><option value="all">All services</option><option>Barber</option><option>Braids</option><option>Nails</option><option>Makeup</option></select>
+      <select id="filterArea" onchange="renderBusinesses()"><option value="all">All areas</option><option>Harare</option><option>Bulawayo</option><option>Mutare</option></select>
+      <select id="filterPrice" onchange="renderBusinesses()"><option value="1000">Any price</option><option value="10">Under $10</option><option value="20">Under $20</option><option value="30">Under $30</option></select>
+      <select id="sortBy" onchange="renderBusinesses()"><option value="rating">Top rated</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select>
+    </div>
+
+    <div class="section" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <div><h2 style="margin:0">Popular right now in Harare</h2><p style="margin:4px 0 0">Verified, reviewed, and available this week</p></div>
+      <span class="badge">● 10 verified businesses live</span>
+    </div>
+
+    <div id="businessGrid" class="grid"></div>
+
+    <div class="section">
+      <h2>How it works</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px">
+        <div><b>1. Search</b><p>Search by service or area. See real prices and reviews.</p></div>
+        <div><b>2. Book</b><p>Pick a service, date and time. Get a reference like BZ1234 instantly.</p></div>
+        <div><b>3. Show up</b><p>Show your reference. Pay on arrival or EcoCash. No waiting.</p></div>
+      </div>
+    </div>
+
+    <div class="section" style="background:#111;color:#fff">
+      <h2 style="color:#fff">Are you a barber, braider or nail tech?</h2>
+      <p style="color:#ddd">Get bookings every day without posting every day. List your business for free for the first month. We only make money when you make money.</p>
+      <button class="btn" onclick="showPage('business')">List Your Business - Free First Month</button>
+      <p style="color:#aaa;font-size:12px;margin-top:12px">Featured listing $10/month • Commission 10% on completed bookings only • No hidden fees</p>
+    </div>
+
+    <div class="section">
+      <h2>Why customers trust BookZW</h2>
+      <p>✓ Verified phone numbers for every business &nbsp; • &nbsp; ✓ Real reviews from real bookings &nbsp; • &nbsp; ✓ Booking reference for every appointment &nbsp; • &nbsp; ✓ Cancel anytime from My Bookings</p>
+      <p style="font-size:13px;color:#888">BookZW is a booking platform. You pay the business directly on arrival. BookZW takes a small commission from the business, not from you.</p>
+    </div>
+  </div>
+
+  <div id="page-bookings" class="hidden">
+    <div class="section"><h2>My Bookings</h2><p>Saved in the backend database. Refresh the page, they stay. Show your reference when you arrive.</p></div>
+    <div id="myBookingsList"></div>
+  </div>
+
+  <div id="page-business" class="hidden">
+    <div class="section">
+      <h2>Register Your Business</h2>
+      <p>Fill this in. It goes to Admin for approval, then it appears on Home. Approval is usually same day.</p>
+      <label>Business Name</label><input id="bizName" placeholder="e.g. Fresh Cutz">
+      <label>Service Category</label><select id="bizService"><option>Barber</option><option>Braids</option><option>Nails</option><option>Makeup</option></select>
+      <label>Area / City</label><select id="bizArea"><option>Harare</option><option>Bulawayo</option><option>Mutare</option></select>
+      <label>Location Detail - be specific</label><input id="bizLocation" placeholder="e.g. Shop 4, Avondale, Harare - opposite Food Lovers">
+      <label>WhatsApp Number (263...)</label><input id="bizPhone" placeholder="263771234567">
+      <label>Starting Price ($)</label><input id="bizPrice" type="number" placeholder="8">
+      <label>Description - what do you specialise in?</label><textarea id="bizDesc" placeholder="e.g. Clean fades, beard shape, kids cuts. Open Mon-Sat 8am-7pm. Walk-ins welcome."></textarea>
+      <button class="btn" onclick="submitBusiness()">Submit For Approval</button>
+    </div>
+    <div class="section">
+      <h2>Business Dashboard</h2>
+      <p>Pick your business to see bookings, earnings and commission.</p>
+      <select id="dashSelect" onchange="renderDashboard()"></select>
+      <div id="dashStats" class="stats"></div>
+      <div id="dashBookings"></div>
+    </div>
+  </div>
+
+  <div id="page-admin" class="hidden">
+    <div class="section"><h2>Admin Dashboard</h2><p>Demo password: <b>admin123</b></p><input id="adminPass" placeholder="Enter admin password"><button class="btn btn-black" onclick="unlockAdmin()">Unlock Admin</button></div>
+    <div id="adminContent" class="hidden">
+      <div id="adminStats" class="stats"></div>
+      <div class="section"><h2>Pending Approvals</h2><div id="pendingList"></div></div>
+      <div class="section"><h2>All Businesses</h2><div id="allBizList"></div></div>
+    </div>
+  </div>
+</main>
+
+<div id="businessModal" class="modal"><div class="modal-box">
+  <button class="btn btn-grey" onclick="closeModal('businessModal')">Close</button>
+  <img id="detailImg" style="width:100%;height:220px;object-fit:cover;border-radius:14px;margin:12px 0">
+  <h2 id="detailName"></h2><p id="detailMeta"></p><p id="detailDesc"></p>
+  <h3 style="margin:14px 0 6px">Services & Prices</h3><div id="detailServices"></div>
+  <h3 style="margin:16px 0 6px">Reviews from real bookings</h3><div id="detailReviews"></div>
+  <input id="reviewName" placeholder="Your name"><input id="reviewText" placeholder="How was it? Be honest...">
+  <button class="btn" onclick="addReview()">Add Review</button>
+</div></div>
+
+<div id="bookingModal" class="modal"><div class="modal-box">
+  <button class="btn btn-grey" onclick="closeModal('bookingModal')">Close</button>
+  <h2 id="bookTitle" style="margin:12px 0">Book Now</h2><p id="bookInfo" style="color:#555;margin-bottom:10px"></p>
+  <label>Your Name</label><input id="custName" placeholder="e.g. Tino">
+  <label>Your Phone</label><input id="custPhone" placeholder="077...">
+  <label>Date</label><input id="bookDate" type="date">
+  <label>Time</label><select id="bookTime"><option>09:00</option><option>11:00</option><option>13:00</option><option>15:00</option><option>17:00</option></select>
+  <label>Notes - what style do you want?</label><input id="bookNotes" placeholder="e.g. Low fade + beard shape">
+  <button class="btn" onclick="confirmBooking()">Confirm Booking - Get Reference</button>
+  <p style="font-size:12px;color:#888;margin-top:8px">You pay on arrival or EcoCash. You will get a booking reference. Show it when you arrive.</p>
+</div></div>
+
+<footer>BookZW - Made in Zimbabwe • Book, Show Up, Look Fresh • Harare | Bulawayo | Mutare</footer>
+<script src="app.js"></script>
+</body>
+</html>
